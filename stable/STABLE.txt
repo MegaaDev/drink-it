@@ -1,0 +1,36 @@
+DrinkCheck — frozen “stable” bundle
+====================================
+
+exp.apk
+-------
+Signed release APK kept alongside this folder (same artifact as
+app/build/outputs/apk/stable/exp.apk when present).
+
+Approx. size: ~30.6 MB
+Package: com.drinkcheck
+versionName: 1.0 / versionCode: 1
+
+snapshot/
+---------
+Full copy of the Gradle + Android sources that match this build:
+
+  snapshot/settings.gradle.kts
+  snapshot/build.gradle.kts
+  snapshot/gradle.properties
+  snapshot/app/build.gradle.kts
+  snapshot/app/proguard-rules.pro
+  snapshot/app/src/main/   (Kotlin, res, manifest)
+
+Do NOT add unused assets (e.g. pose_landmarker_lite.task): the shipped app
+uses ML Kit pose only; a stray .task file adds ~5.7 MB and will NOT match
+stable/exp.apk.
+
+Restore into the project root (backup your current app/ first):
+
+  cp -R snapshot/app/src/main/* ../../app/src/main/
+  cp snapshot/app/build.gradle.kts ../../app/
+  cp snapshot/app/proguard-rules.pro ../../app/
+  cp snapshot/settings.gradle.kts snapshot/build.gradle.kts snapshot/gradle.properties ../../
+
+Signing: release keystore is NOT stored here. Use your own keystore or
+the project’s release-keystore.jks at repo root if you still have it.
