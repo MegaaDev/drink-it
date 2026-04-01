@@ -1,0 +1,17 @@
+# Gradle
+.gradle/
+**/build/
+local.properties
+
+# Android Studio
+.idea/
+*.iml
+.DS_Store
+
+# Do not commit huge local Gradle installs (use ./gradlew only)
+gradle-8.7/
+gradle-*-bin.zip
+
+# Optional: do not track signing material (uncomment if you keep keys outside repo)
+# release-keystore.jks
+# *.jks

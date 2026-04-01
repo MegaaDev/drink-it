@@ -1,36 +1,22 @@
-DrinkCheck — frozen “stable” bundle
-====================================
+DrinkCheck — stable signed APK
+==============================
 
 exp.apk
 -------
-Signed release APK kept alongside this folder (same artifact as
-app/build/outputs/apk/stable/exp.apk when present).
+Release-signed arm64-v8a APK (~30.6 MB). Same package as a clean
+`./gradlew assembleRelease` + sign step from this repo (without unused assets).
 
-Approx. size: ~30.6 MB
-Package: com.drinkcheck
-versionName: 1.0 / versionCode: 1
+Source of truth for code
+-------------------------
+All app source lives under ../app/src/main/ (not duplicated here anymore).
 
-snapshot/
----------
-Full copy of the Gradle + Android sources that match this build:
+Rebuild (after installing Android SDK / ANDROID_HOME):
+  ./gradlew assembleRelease
 
-  snapshot/settings.gradle.kts
-  snapshot/build.gradle.kts
-  snapshot/gradle.properties
-  snapshot/app/build.gradle.kts
-  snapshot/app/proguard-rules.pro
-  snapshot/app/src/main/   (Kotlin, res, manifest)
+Sign (example — use your keystore paths/passwords):
+  $ANDROID_HOME/build-tools/34.0.0/zipalign -f -p 4 \
+    app/build/outputs/apk/release/app-arm64-v8a-release-unsigned.apk /tmp/a.apk
+  $ANDROID_HOME/build-tools/34.0.0/apksigner sign --ks ../release-keystore.jks ...
 
-Do NOT add unused assets (e.g. pose_landmarker_lite.task): the shipped app
-uses ML Kit pose only; a stray .task file adds ~5.7 MB and will NOT match
-stable/exp.apk.
-
-Restore into the project root (backup your current app/ first):
-
-  cp -R snapshot/app/src/main/* ../../app/src/main/
-  cp snapshot/app/build.gradle.kts ../../app/
-  cp snapshot/app/proguard-rules.pro ../../app/
-  cp snapshot/settings.gradle.kts snapshot/build.gradle.kts snapshot/gradle.properties ../../
-
-Signing: release keystore is NOT stored here. Use your own keystore or
-the project’s release-keystore.jks at repo root if you still have it.
+Do NOT add unused assets such as pose_landmarker_lite.task — it bloats the APK
+and was not in the original stable build.
